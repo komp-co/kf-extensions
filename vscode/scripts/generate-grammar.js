@@ -133,6 +133,7 @@ const OPERATOR_SCOPES = {
   'keyword.operator.arithmetic.kflat': ['+', '-', '*', '/', '%'],
   'keyword.operator.bitwise.kflat': ['<<', '&', '|', '^'],
   'keyword.operator.assignment.kflat': ['='],
+  'keyword.operator.assignment.compound.kflat': ['+=', '-=', '*=', '/=', '%='],
   // `?:` binds-or-diverges, a trailing `?` marks an optional type, `?`
   // postfix propagates, `?.` short-circuits a member access, and `!!`
   // force-unwraps. All five are about absence, so a theme that paints one
