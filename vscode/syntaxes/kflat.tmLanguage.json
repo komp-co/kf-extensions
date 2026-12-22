@@ -307,6 +307,10 @@
           "match": "\\?:|!!|\\?\\."
         },
         {
+          "name": "keyword.operator.assignment.compound.kflat",
+          "match": "\\+=|-=|\\*=|/=|%="
+        },
+        {
           "name": "keyword.operator.arithmetic.kflat",
           "match": "\\+|-|\\*|/|%"
         },
