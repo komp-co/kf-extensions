@@ -28,6 +28,9 @@
       "include": "#calls"
     },
     {
+      "include": "#lambda-parameters"
+    },
+    {
       "include": "#properties"
     },
     {
@@ -214,6 +217,76 @@
         {
           "name": "entity.name.function.call.kflat",
           "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*<[^<>()]*(?:<[^<>()]*>)?[^<>()]*>\\s*\\()"
+        }
+      ]
+    },
+    "lambda-parameters": {
+      "patterns": [
+        {
+          "match": "(?:(?<=[(,=])|(?<=\\breturn))\\s*(\\|\\|)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.parameters.kflat"
+            }
+          }
+        },
+        {
+          "match": "(\\|\\|)(?=\\s*\\{)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.parameters.kflat"
+            }
+          }
+        },
+        {
+          "match": "(?:(?<=[(,=])|(?<=\\breturn))\\s*(\\|)([^|\\n]*)(\\|)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.parameters.begin.kflat"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "name": "variable.parameter.kflat",
+                  "match": "\\b[a-z_][A-Za-z0-9_]*\\b(?=\\s*(?::|,|$))"
+                },
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.parameters.end.kflat"
+            }
+          }
+        },
+        {
+          "match": "(\\|)([^|\\n]*)(\\|)(?=\\s*\\{)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.parameters.begin.kflat"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "name": "variable.parameter.kflat",
+                  "match": "\\b[a-z_][A-Za-z0-9_]*\\b(?=\\s*(?::|,|$))"
+                },
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.parameters.end.kflat"
+            }
+          }
         }
       ]
     },
