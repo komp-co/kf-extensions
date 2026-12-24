@@ -209,6 +209,22 @@ const esc = (s) => s.replace(RE_META, '\\$&');
 // inside is what stops `a < b` from opening a match that never closes.
 const GENERIC_ARGS = '<[^<>()]*(?:<[^<>()]*>)?[^<>()]*>';
 
+// Where an expression starts, so a `|` there opens a lambda's parameters.
+const LAMBDA_OPENS = '(?:(?<=[(,=])|(?<=\\breturn))';
+// `|a, b: T|`: the bars, and what they hold.
+const LAMBDA_LIST = '(\\|)([^|\\n]*)(\\|)';
+const LAMBDA_LIST_CAPTURES = {
+  1: { name: 'punctuation.definition.parameters.begin.kflat' },
+  2: {
+    patterns: [
+      { name: 'variable.parameter.kflat', match: '\\b[a-z_][A-Za-z0-9_]*\\b(?=\\s*(?::|,|$))' },
+      { include: '#types' },
+      { include: '#operators' },
+    ],
+  },
+  3: { name: 'punctuation.definition.parameters.end.kflat' },
+};
+
 // ------------------------------------------------------------- the grammar
 
 function build() {
@@ -254,6 +270,7 @@ function build() {
       { include: '#declarations' },
       { include: '#keywords' },
       { include: '#calls' },
+      { include: '#lambda-parameters' },
       { include: '#properties' },
       { include: '#annotated-names' },
       { include: '#literals' },
@@ -375,6 +392,32 @@ function build() {
           {
             name: 'entity.name.function.call.kflat',
             match: `\\b[a-z_][A-Za-z0-9_]*(?=\\s*${GENERIC_ARGS}\\s*\\()`,
+          },
+        ],
+      },
+
+      // A lambda's parameter list. Anywhere else its bars are a bitwise or a
+      // logical OR, so it is recognised only where an expression starts
+      // (after `(`, `,`, `=`, `return`) or right before a trailing lambda's
+      // `{`, which no OR can be followed by. Must precede #operators, which
+      // would take the bars.
+      'lambda-parameters': {
+        patterns: [
+          {
+            match: `${LAMBDA_OPENS}\\s*(\\|\\|)`,
+            captures: { 1: { name: 'punctuation.definition.parameters.kflat' } },
+          },
+          {
+            match: '(\\|\\|)(?=\\s*\\{)',
+            captures: { 1: { name: 'punctuation.definition.parameters.kflat' } },
+          },
+          {
+            match: `${LAMBDA_OPENS}\\s*${LAMBDA_LIST}`,
+            captures: LAMBDA_LIST_CAPTURES,
+          },
+          {
+            match: `${LAMBDA_LIST}(?=\\s*\\{)`,
+            captures: LAMBDA_LIST_CAPTURES,
           },
         ],
       },

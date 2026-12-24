@@ -38,6 +38,27 @@ const CASES = [
   ['val a = b & c | d', [['&', 'keyword.operator.bitwise.kflat'], ['|', 'keyword.operator.bitwise.kflat']]],
   ['val a = b != c', [['!=', 'keyword.operator.comparison.kflat']]],
 
+  // A lambda's parameter list: its bars delimit parameters, not a bitwise OR,
+  // after an opener (`(`, `,`, `=`) or before a trailing lambda's `{`.
+  ['apply(|x| x * 2, 4)', [
+    ['|', 'punctuation.definition.parameters.begin.kflat'],
+    ['x', 'variable.parameter.kflat'],
+  ]],
+  ['val doubled = xs.map |x| { *x * 2 }', [
+    ['|', 'punctuation.definition.parameters.begin.kflat'],
+    ['x', 'variable.parameter.kflat'],
+  ]],
+  ['xs.fold(0) |sum, x| { sum + x }', [['sum', 'variable.parameter.kflat']]],
+  ['xs.map |x: &List<int32>| { x.size() }', [
+    ['x', 'variable.parameter.kflat'],
+    ['List', 'support.type.builtin.kflat'],
+    ['int32', 'support.type.builtin.kflat'],
+  ]],
+  ['val eight = run || { 8 }', [['||', 'punctuation.definition.parameters.kflat']]],
+  ['val f = || 42', [['||', 'punctuation.definition.parameters.kflat']]],
+  ['if a | b | c { }', [['|', 'keyword.operator.bitwise.kflat']]],
+  ['val m = flags | MASK', [['|', 'keyword.operator.bitwise.kflat']]],
+
   ['fun scale(k: int32): void {', [
     ['fun', 'storage.type.kflat'],
     ['scale', 'entity.name.function.kflat'],
